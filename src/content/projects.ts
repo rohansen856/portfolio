@@ -1,0 +1,174 @@
+export type ProjectCategory =
+    | "Backend"
+    | "Cloud & Infra"
+    | "AI / ML"
+    | "Apps"
+    | "Tools"
+    | "Web"
+
+export type Project = {
+    name: string
+    summary: string
+    category: ProjectCategory
+    stack: string[]
+    github?: string
+    live?: string
+    private?: boolean
+    image?: string
+    /** Featured cards only: short spec lines shown on the card */
+    highlights?: string[]
+    featured?: boolean
+}
+
+const gh = (repo: string) => `https://github.com/rohansen856/${repo}`
+
+export const projects: Project[] = [
+    // ── Featured ────────────────────────────────────────────────
+    {
+        name: "UniConn",
+        summary:
+            "End-to-end encrypted communication between a person's own paired devices - a memory-safe Rust core behind a Flutter client.",
+        category: "Apps",
+        stack: ["Rust", "Flutter", "MLS", "libp2p", "SQLCipher"],
+        live: "https://uniconn.live",
+        private: true,
+        featured: true,
+        highlights: [
+            "MLS over pairwise conversations",
+            "Noise/SAS same-LAN pairing",
+            "Content-blind relay network",
+        ],
+    },
+    {
+        name: "ConnRelay",
+        summary:
+            "Secure terminal access from your phone to your Linux machines from any network - self-hosted, no VPN, no open SSH port.",
+        category: "Cloud & Infra",
+        stack: ["Go", "WebRTC", "TURN", "tmux"],
+        github: gh("ConnRelay"),
+        featured: true,
+        highlights: [
+            "P2P WebRTC with TURN fallback",
+            "QR pairing, per-device keys",
+            "Persistent tmux sessions",
+        ],
+    },
+    {
+        name: "FastRAG",
+        summary:
+            "Voice-enabled, multilingual, source-grounded RAG service with hybrid retrieval, reranking and citation validation.",
+        category: "AI / ML",
+        stack: ["FastAPI", "LlamaIndex", "Qdrant", "Redis", "Langfuse"],
+        github: gh("FastRAG"),
+        live: "https://fastrag.vercel.app",
+        featured: true,
+        highlights: [
+            "Dense + BM25 with RRF",
+            "Cross-encoder reranking",
+            "Sub-200ms local retrieval",
+        ],
+    },
+    {
+        name: "Hydra",
+        summary:
+            "A lightweight serverless compute platform in C++20, inspired by AWS Lambda and OpenFaaS.",
+        category: "Cloud & Infra",
+        stack: ["C++20", "Docker", "Prometheus"],
+        github: gh("Hydra"),
+        featured: true,
+        highlights: [
+            "Process-isolated workers",
+            "Bounded queue + autoscaling hooks",
+            "Polyglot handlers",
+        ],
+    },
+    {
+        name: "Sentinel",
+        summary:
+            "APT detection on the ELK Stack - real-time rules for brute force, lateral movement, PowerShell abuse and exfiltration. SIH'25 finalist (NTRO).",
+        category: "Cloud & Infra",
+        stack: ["Elasticsearch", "Logstash", "Kibana", "TypeScript"],
+        github: gh("elk-stack-monitoring"),
+        live: "https://sentinel-advanced-threat-detection-system.readthedocs.io/en/latest/",
+        image: "/projects/elk-monitoring.png",
+        featured: true,
+        highlights: [
+            "APT lifecycle detection",
+            "Risk-scored alerting",
+            "SIH'25 finalist",
+        ],
+    },
+    {
+        name: "git-editor",
+        summary:
+            "Rust CLI that rewrites Git commit metadata - author, email, dates, messages - for a branch, a commit or a range. Published on crates.io.",
+        category: "Tools",
+        stack: ["Rust", "libgit2"],
+        github: gh("git-editor"),
+        live: "https://lib.rs/crates/git-editor",
+        image: "/projects/git-editor.png",
+        featured: true,
+        highlights: [
+            "Minimal, signature-safe rewrites",
+            "--simulate exact previews",
+            "Agent-friendly --json mode",
+        ],
+    },
+
+    // ── Index ───────────────────────────────────────────────────
+    // Apps
+    { name: "Campusorbit", summary: "Campus platform for IIT/IIIT/NIT students - schedules, attendance, clubs and community.", category: "Apps", stack: ["Flutter", "Rust", "Next.js", "PostgreSQL"], github: gh("campusorbit-web"), live: "https://campusorbit.vercel.app", image: "/projects/campusorbit.png" },
+    { name: "Medico24", summary: "Health companion app with AI-assisted diagnostics and accessible care flows.", category: "Apps", stack: ["Flutter", "FastAPI", "ML", "Next.js"], live: "https://medico24.in", private: true, image: "/projects/medico24.png" },
+    { name: "NetMint", summary: "A host phone sells spare 5G to nearby devices over a metered TLS tunnel with UPI-first payments.", category: "Apps", stack: ["Kotlin", "Flutter", "Fastify", "PostgreSQL"], github: gh("NetMint"), live: "https://netmint.vercel.app" },
+    { name: "UPI Tracker", summary: "Offline-first Android ledger for UPI payments across apps and banks, filtered by an on-device ML cascade.", category: "AI / ML", stack: ["Dart", "On-device ML", "SQLite"], github: gh("UPITracker"), image: "/projects/upi-tracker.png" },
+    { name: "Knock", summary: "Reciprocal dating recommendation backend and app for an India pilot.", category: "Apps", stack: ["FastAPI", "Flutter", "Recsys"], private: true },
+    { name: "Know Your Leaders", summary: "Neutral, source-first directory of India's public office-holders.", category: "Web", stack: ["Next.js 16", "Postgres", "Drizzle", "S3"], github: gh("indian-politics"), live: "https://indian-politics.vercel.app" },
+    { name: "Footfall", summary: "Footfall analytics with real-time engagement dashboards.", category: "Web", stack: ["Next.js", "TypeScript"], private: true, image: "/projects/footfall.png" },
+    { name: "Zardoz", summary: "Community and marketplace app for zardozi embroidery artisans.", category: "Apps", stack: ["Flutter", "Dart"], github: gh("zardoz"), image: "/projects/zardoz.png" },
+    { name: "PracticeQL", summary: "SQL playground with guided tutorials, challenges and visual schema diagrams.", category: "Web", stack: ["Next.js", "SQL"], github: gh("practiceql"), image: "/projects/practiceql.png" },
+    { name: "netscore", summary: "Crowdsourced speed tests visualised on a heat map and trends dashboard.", category: "Web", stack: ["Next.js", "Express", "MongoDB"], github: gh("netscore"), live: "https://netscore-brown.vercel.app" },
+    { name: "Veil", summary: "Decentralised medical records with patient privacy at the core.", category: "Apps", stack: ["Ethereum", "TypeScript"], github: gh("decentralized_medcal"), image: "/projects/veil.png" },
+
+    // Backend
+    { name: "RCMail", summary: "Backend-first email platform MVP - auth, mailbox provisioning, drafts and MinIO attachments.", category: "Backend", stack: ["Rust", "PostgreSQL", "MinIO"], github: gh("rcmail"), image: "/projects/rcmail.png" },
+    { name: "Signal Protocol Server", summary: "Signal Protocol server providing end-to-end encrypted messaging.", category: "Backend", stack: ["Rust", "Crypto"], github: gh("signal-protocol-server"), image: "/projects/signal-protocol.png" },
+    { name: "Go Chat with DB", summary: "Real-time WebSocket chat with persistent storage.", category: "Backend", stack: ["Go", "WebSockets"], github: gh("go-chat-with-db"), image: "/projects/go-chat.png" },
+    { name: "Go Bulk Mailer", summary: "Scalable email queue on Redis with retries and templates.", category: "Backend", stack: ["Go", "Redis"], github: gh("redis-go-mailing-bulk"), image: "/projects/go-mailing-bulk.png" },
+    { name: "Go Smart Contracts", summary: "Blockchain contracts written in Go.", category: "Backend", stack: ["Go", "Blockchain"], github: gh("go-blockchain"), image: "/projects/go-blockchain.png" },
+    { name: "Rust Backend", summary: "Full-scale, type-safe Rust backend on PostgreSQL.", category: "Backend", stack: ["Rust", "PostgreSQL"], github: gh("rust_postgres"), image: "/projects/rust-backend.png" },
+
+    // Cloud & Infra
+    { name: "Rust Microservices", summary: "Two services over Postgres and Kafka with a load balancer, rate limiter and Prometheus/Grafana.", category: "Cloud & Infra", stack: ["Rust", "Kafka", "Prometheus", "Grafana"], github: gh("rust-microservice"), image: "/projects/rust-microservices.png" },
+    { name: "Rust Kafka", summary: "Kafka producer/consumer service in Rust, bootstrapped with ZooKeeper.", category: "Cloud & Infra", stack: ["Rust", "Kafka"], github: gh("rust-kafka"), image: "/projects/rust-kafka.png" },
+    { name: "gRPC in Rust", summary: "gRPC server and client in Rust using Tonic.", category: "Cloud & Infra", stack: ["Rust", "Tonic", "gRPC"], github: gh("gRPC_rust"), image: "/projects/rust-grpc.png" },
+    { name: "RMF Simulator", summary: "z/OS RMF Monitor III data simulator that feeds monitoring stacks.", category: "Cloud & Infra", stack: ["Python", "FastAPI", "Prometheus"], github: gh("rmf-simulator"), image: "/projects/rmf-simulator.png" },
+
+    // AI / ML
+    { name: "Business Entity Resolution", summary: "Amazon ML Challenge 2026 - dense retrieval blocking plus two-stage LightGBM matching.", category: "AI / ML", stack: ["Python", "LightGBM", "GPU retrieval"], private: true },
+    { name: "findface", summary: "Face-to-web reverse search with local verification and on-chain evidence anchoring.", category: "AI / ML", stack: ["Python", "CV", "Polygon"], github: gh("findface") },
+    { name: "RRWEI-SM", summary: "Reversible watermarking in encrypted images with secure multi-party computation.", category: "AI / ML", stack: ["Python", "Cryptography"], github: gh("RRWEI-SM"), image: "/projects/rrwei-sm.png" },
+    { name: "Sign Language Detection", summary: "Real-time sign language recognition in PyTorch.", category: "AI / ML", stack: ["PyTorch", "CV"], github: gh("sign-language-detection-pytorch"), image: "/projects/sign-language.png" },
+    { name: "Ollama MCP Agent", summary: "Local Ollama agent speaking the Model Context Protocol.", category: "AI / ML", stack: ["Python", "Ollama", "MCP"], github: gh("ollama_mcp_agent"), image: "/projects/ollama-mcp.png" },
+
+    // Tools
+    { name: "FigBridge", summary: "Links code, Figma nodes and Claude Code through stable IDs in comments - VS Code extension + MCP server.", category: "Tools", stack: ["TypeScript", "VS Code", "MCP"], github: gh("FigBridge") },
+    { name: "GitShift", summary: "Manage multiple GitHub/GitLab/Bitbucket accounts from one machine.", category: "Tools", stack: ["Rust", "CLI"], github: gh("gitshift"), image: "/projects/git-shift.png" },
+    { name: "TellMe CLI", summary: "Minimal CLI for HTML generation, connectivity checks and Weaviate operations.", category: "Tools", stack: ["Go", "Weaviate"], github: gh("tellme"), image: "/projects/tellme.png" },
+
+    // Web / freelance
+    { name: "Zealtech", summary: "Marketing site for a media agency with rich motion.", category: "Web", stack: ["Next.js", "Framer Motion"], github: gh("digi-marketing"), live: "https://zealtech.vercel.app", image: "/projects/zealtech.png" },
+    { name: "BetterMindLabs", summary: "Course marketing site for AI/ML and app development bootcamps.", category: "Web", stack: ["Next.js"], github: gh("tech-tank"), live: "https://finance-dost.vercel.app", image: "/projects/bettermindlabs.png" },
+    { name: "Vision AI", summary: "Freelance landing site for the Vision AI team.", category: "Web", stack: ["React", "Vite"], github: gh("ui-package"), live: "https://ui-package.vercel.app", image: "/projects/visionai.png" },
+    { name: "Windows 95 GUI", summary: "A Windows 95–inspired desktop interface in the browser.", category: "Web", stack: ["Next.js"], github: gh("win95"), image: "/projects/win95.png" },
+]
+
+export const featuredProjects = projects.filter((p) => p.featured)
+export const indexProjects = projects.filter((p) => !p.featured)
+export const projectCategories: ProjectCategory[] = [
+    "Backend",
+    "Cloud & Infra",
+    "AI / ML",
+    "Apps",
+    "Tools",
+    "Web",
+]
