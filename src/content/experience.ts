@@ -3,10 +3,10 @@ export type Experience = {
     role: string
     start: string // YYYY-MM
     end: string | null // null = present
-    logo?: string
+    logo: string
     url?: string
     points: string[]
-    tags?: string[]
+    tags: string[]
 }
 
 export const experience: Experience[] = [
@@ -17,23 +17,20 @@ export const experience: Experience[] = [
         end: null,
         logo: "/experience/pokus.png",
         points: [
-            "Core engineering team across the Flutter app, backend and overall system architecture.",
+            "Core engineering across the Flutter app, backend and system architecture.",
             "Built the CMS platform and designed its database schema for scale.",
-            "Improved app performance and shipped UI/UX improvements across the product.",
         ],
-        tags: ["Flutter", "Backend", "System design"],
+        tags: ["Flutter", "Backend"],
     },
     {
         org: "European Summer of Code",
-        role: "Open Source Mentee · OpenML & AIonDemand",
+        role: "Open Source Mentee",
         start: "2025-12",
         end: "2026-03",
         logo: "/experience/esoc.png",
         url: "https://github.com/openml",
         points: [
-            "Worked on AI/ML libraries under the AI-for-Europe initiative across AIonDemand and OpenML.",
-            "Collaborated with core developers on time-series models and model indexing.",
-            "Delivered backend fixes and library-wide improvements across the OpenML ecosystem.",
+            "AI/ML libraries for AIonDemand and OpenML: time-series models, model indexing, backend fixes.",
         ],
         tags: ["Python", "ML tooling"],
     },
@@ -44,44 +41,38 @@ export const experience: Experience[] = [
         end: "2025-10",
         logo: "/experience/cerohero.png",
         points: [
-            "Backend for a sustainability-focused Finnish startup.",
-            "Built Go APIs for user management, product catalog and processing services.",
+            "Go APIs for user management, product catalog and processing at a Finnish sustainability startup.",
         ],
         tags: ["Go", "REST"],
     },
     {
-        org: "Linux Foundation Mentorship",
-        role: "Mentee · Open Mainframe Project",
+        org: "Open Mainframe Project",
+        role: "LFX Mentee",
         start: "2025-05",
         end: "2025-08",
         logo: "/experience/lfx.png",
         url: "https://github.com/openmainframeproject",
-        points: [
-            "Contributed to Zowe Zebra - performance monitoring for z/OS systems.",
-        ],
+        points: ["Zowe Zebra - performance monitoring for z/OS systems."],
         tags: ["z/OS", "Observability"],
     },
     {
-        org: "Summer of Bitcoin",
-        role: "Open Source Developer · Braidpool",
+        org: "Summer of Bitcoin · Braidpool",
+        role: "Open Source Developer",
         start: "2025-05",
         end: "2025-08",
         logo: "/experience/sob.png",
         url: "https://github.com/braidpool",
-        points: [
-            "Built an AI-assisted coding and fill-in-the-middle tool specialised for Bitcoin and blockchain work.",
-        ],
+        points: ["AI-assisted coding and fill-in-the-middle tool specialised for Bitcoin work."],
         tags: ["Bitcoin", "LLMs"],
     },
     {
-        org: "Code for GovTech (C4GT DMP)",
+        org: "C4GT DMP",
         role: "Developer Mentee",
         start: "2025-05",
         end: "2025-08",
         logo: "/experience/c4gt.png",
         points: [
-            "Contributed to open digital public infrastructure with government partners (SocialCalc / EtherCalc).",
-            "Worked toward Digital Public Goods–aligned solutions for public benefit.",
+            "Open digital public infrastructure with government partners (SocialCalc / EtherCalc).",
         ],
         tags: ["DPG", "Open source"],
     },
@@ -91,10 +82,7 @@ export const experience: Experience[] = [
         start: "2024-06",
         end: "2024-10",
         logo: "/experience/bml.png",
-        points: [
-            "Maintained two primary marketing codebases with two senior developers.",
-            "Rebuilt Wix Studio pages in React for better performance metrics.",
-        ],
+        points: ["Maintained two marketing codebases; rebuilt Wix pages in React for performance."],
         tags: ["React", "Web perf"],
     },
 ]
