@@ -5,11 +5,30 @@ export const skills = [
     },
     {
         group: "Backend & Frameworks",
-        items: ["Actix", "Gin", "FastAPI", "Django", "Node.js", "Next.js", "React", "Flutter", "gRPC"],
+        items: [
+            "Actix",
+            "Gin",
+            "FastAPI",
+            "Django",
+            "Node.js",
+            "Next.js",
+            "React",
+            "Flutter",
+            "gRPC",
+        ],
     },
     {
         group: "Infra & Cloud",
-        items: ["Docker", "Kubernetes", "AWS", "Kafka", "Prometheus", "Grafana", "ELK Stack", "Linux"],
+        items: [
+            "Docker",
+            "Kubernetes",
+            "AWS",
+            "Kafka",
+            "Prometheus",
+            "Grafana",
+            "ELK Stack",
+            "Linux",
+        ],
     },
     {
         group: "Data",
