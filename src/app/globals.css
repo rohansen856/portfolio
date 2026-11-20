@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* ── Design tokens (mirrors Figma "Portfolio / Tokens") ─────────────────── */
+@theme {
+    --color-bg: #0a0a0b;
+    --color-surface: #111113;
+    --color-surface-2: #17171a;
+    --color-line: #1f1f23;
+    --color-line-strong: #2e2e34;
+    --color-text: #ededef;
+    --color-muted: #8a8a93;
+    --color-subtle: #7c7c86;
+    --color-accent: #ff5b1f;
+    --color-accent-ink: #0a0a0b;
+    --color-ok: #3dd68c;
+
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+    --animate-pulse-halo: pulse-halo 2s var(--ease-out) infinite;
+    --animate-rise: rise 500ms var(--ease-out) both;
+    --animate-enter: enter 250ms var(--ease-out) both;
+    --animate-pop-in: pop-in 300ms var(--ease-out) both;
+
+    @keyframes pulse-halo {
+        0% {
+            transform: scale(1);
+            opacity: 0.45;
+        }
+        100% {
+            transform: scale(2.2);
+            opacity: 0;
+        }
+    }
+
+    @keyframes enter {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+    }
+
+    @keyframes pop-in {
+        from {
+            opacity: 0;
+            transform: scale(0.98);
+        }
+    }
+
+    @keyframes dot-pop {
+        from {
+            opacity: 0;
+            transform: scale(0.4);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @keyframes wave {
+        from {
+            transform: scaleY(0.55);
+        }
+        to {
+            transform: scaleY(1);
+        }
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+/* ── Type scale (Figma text styles) ─────────────────────────────────────── */
+@utility text-display-xl {
+    font-size: clamp(4.75rem, 8.9vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+}
+@utility text-display-l {
+    font-size: clamp(3rem, 6.67vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+}
+@utility text-h2 {
+    font-size: clamp(2.125rem, 3.4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+}
+@utility text-h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+}
+@utility text-body-l {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    letter-spacing: -0.002em;
+}
+@utility text-body-m {
+    font-size: 1rem;
+    line-height: 1.55;
+}
+@utility text-body-s {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+@utility text-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+@utility text-mono-s {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+@utility text-stat {
+    font-family: var(--font-mono);
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+    body {
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+    ::selection {
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+    }
+    section[id] {
+        scroll-margin-top: 4.5rem;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+}
+
+/* ── Motion primitives ──────────────────────────────────────────────────── */
+/* Hero entrance: CSS animation so it stays smooth while the page hydrates. */
+.hero-in {
+    animation: var(--animate-rise);
+    animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Scroll reveal: toggled by <Reveal/> via data-inview. */
+html[data-js] [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 500ms var(--ease-out),
+        transform 500ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 60ms);
+}
+html[data-js] [data-reveal][data-inview="true"] {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hero sun parallax (scroll-driven, progressive enhancement). */
+@supports (animation-timeline: scroll()) {
+    .sun-parallax {
+        animation: sun-drift linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+    }
+    .orbit-parallax {
+        animation: orbit-turn linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100vh;
+    }
+}
+@keyframes sun-drift {
+    to {
+        transform: translateY(-40px);
+    }
+}
+@keyframes orbit-turn {
+    to {
+        transform: rotate(6deg);
+    }
+}
+
+/* Project art: accent dashes flow on card hover. */
+@media (hover: hover) and (pointer: fine) {
+    .group\/card:hover .art-flow {
+        animation: dash-flow 600ms var(--ease-out);
+    }
+}
+@keyframes dash-flow {
+    from {
+        stroke-dashoffset: 18;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .hero-in {
+        animation: fade 200ms ease both;
+    }
+    html[data-js] [data-reveal] {
+        transform: none;
+        transition: opacity 200ms ease;
+        transition-delay: 0ms;
+    }
+    .sun-parallax,
+    .orbit-parallax,
+    [class*="animate-[wave"],
+    [class*="animate-[dot-pop"],
+    .animate-enter,
+    .animate-pop-in,
+    .art-flow,
+    .animate-pulse-halo {
+        animation: none !important;
+    }
+}
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
