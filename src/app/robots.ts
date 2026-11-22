@@ -1,14 +1,11 @@
-import { MetadataRoute } from "next"
+import type { MetadataRoute } from "next"
 
-import { siteConfig } from "@/config/site"
+import { site } from "@/lib/seo"
 
 export default function robots(): MetadataRoute.Robots {
     return {
-        rules: {
-            userAgent: "*",
-            allow: "/",
-        },
-        sitemap: `${siteConfig.url}/sitemap.xml`,
-        host: siteConfig.url,
+        rules: { userAgent: "*", allow: "/", disallow: "/api/" },
+        sitemap: `${site.url}/sitemap.xml`,
+        host: site.url,
     }
 }
