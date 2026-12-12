@@ -9,7 +9,7 @@ import { VisitStat } from "@/components/visit-stat"
 
 import portrait from "../../../public/portraits/profile-2026.png"
 
-const heroSocials = ["GitHub", "LinkedIn", "X", "LeetCode"]
+const heroSocials = ["GitHub", "LinkedIn", "X", "Medium"]
 
 function NowBar({ compact = false }: { compact?: boolean }) {
     return (
