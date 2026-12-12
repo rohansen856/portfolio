@@ -191,7 +191,7 @@ export function SiteNav() {
                     ))}
                 </ul>
                 <div className="mt-auto">
-                    <ButtonLink href={profile.resume}>Download résumé</ButtonLink>
+                    <ButtonLink href={profile.resume}>View résumé</ButtonLink>
                 </div>
             </div>
         </>
