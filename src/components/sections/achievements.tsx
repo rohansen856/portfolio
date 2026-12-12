@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useState } from "react"
+import { useEffect, useId, useState, useSyncExternalStore } from "react"
 import Image from "next/image"
 
 import {
@@ -47,27 +47,30 @@ const groups = [
     },
 ] as const
 
-/** Height-auto disclosure via grid rows (the sanctioned accordion exception), 250ms ease-in-out. */
-type OpenState = boolean | "md"
+/** Matches a media query without an effect (SSR snapshot: false). */
+function useMediaQuery(query: string) {
+    return useSyncExternalStore(
+        (cb) => {
+            const m = window.matchMedia(query)
+            m.addEventListener("change", cb)
+            return () => m.removeEventListener("change", cb)
+        },
+        () => window.matchMedia(query).matches,
+        () => false
+    )
+}
 
-function Expand({
-    open,
-    children,
-    id,
-}: {
-    open: OpenState
-    children: React.ReactNode
-    id: string
-}) {
+/**
+ * Win details: an accordion on mobile (grid-rows height animation, 250ms ease-in-out),
+ * always expanded from md up.
+ */
+function Expand({ open, children, id }: { open: boolean; children: React.ReactNode; id: string }) {
     return (
         <div
             id={id}
-            inert={open === false}
             className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-250 ease-in-out motion-reduce:transition-none",
-                open === true && "grid-rows-[1fr] opacity-100",
-                open === false && "grid-rows-[0fr] opacity-0",
-                open === "md" && "hidden grid-rows-[1fr] md:grid"
+                "grid transition-[grid-template-rows,opacity,visibility] duration-250 ease-in-out motion-reduce:transition-none md:visible md:grid-rows-[1fr] md:opacity-100",
+                open ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
             )}
         >
             <div className="overflow-hidden">{children}</div>
@@ -83,10 +86,11 @@ function AchievementRow({
 }: {
     a: Achievement
     showDate: boolean
-    open: OpenState
+    open: boolean
     onToggle: () => void
 }) {
     const panelId = useId()
+    const desktop = useMediaQuery("(min-width: 768px)")
     const meta = showDate ? `${a.org} · ${a.date}` : a.org
     const expandable = Boolean(a.description)
     return (
@@ -94,17 +98,16 @@ function AchievementRow({
             <div
                 className={cn(
                     "flex items-center gap-3.5 py-3.5 transition-colors duration-150",
-                    open === true && "bg-surface",
-                    open === "md" && "md:bg-surface"
+                    open && "bg-surface md:bg-transparent"
                 )}
             >
                 <button
                     type="button"
-                    onClick={onToggle}
+                    onClick={desktop ? undefined : onToggle}
                     disabled={!expandable}
-                    aria-expanded={expandable ? open === true : undefined}
+                    aria-expanded={expandable ? desktop || open : undefined}
                     aria-controls={expandable ? panelId : undefined}
-                    className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
+                    className="flex min-w-0 flex-1 items-center gap-3.5 text-left md:cursor-default"
                 >
                     <Image
                         src={a.image}
@@ -351,8 +354,8 @@ function Certifications() {
 }
 
 export function Achievements() {
-    // undefined = untouched: the first hackathon is shown expanded on desktop only.
-    const [open, setOpen] = useState<string | null | undefined>(undefined)
+    // Mobile accordion state; on desktop every win is always expanded.
+    const [open, setOpen] = useState<string | null>(null)
     const [tab, setTab] = useState<(typeof groups)[number]["key"]>("hackathons")
 
     return (
@@ -409,19 +412,8 @@ export function Achievements() {
                                         key={key}
                                         a={a}
                                         showDate={g.showDate}
-                                        open={
-                                            open === undefined && key === "hackathons-0"
-                                                ? "md"
-                                                : open === key
-                                        }
-                                        onToggle={() =>
-                                            setOpen(
-                                                open === key ||
-                                                    (open === undefined && key === "hackathons-0")
-                                                    ? null
-                                                    : key
-                                            )
-                                        }
+                                        open={open === key}
+                                        onToggle={() => setOpen(open === key ? null : key)}
                                     />
                                 )
                             })}
