@@ -32,6 +32,6 @@ export const skills = [
     },
     {
         group: "Data",
-        items: ["PostgreSQL", "Redis", "MongoDB", "Qdrant", "SQLite"],
+        items: ["PostgreSQL", "Redis", "MongoDB", "Cassandra", "ClickHouse", "Qdrant", "SQLite"],
     },
 ] as const
