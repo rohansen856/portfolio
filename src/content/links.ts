@@ -20,6 +20,12 @@ export const links: SocialLink[] = [
     },
     { name: "X", handle: "@rohansen856", href: "https://x.com/rohansen856", kind: "social" },
     {
+        name: "Medium",
+        handle: "@rohansen856",
+        href: "https://medium.com/@rohansen856",
+        kind: "social",
+    },
+    {
         name: "Instagram",
         handle: "rcsen856",
         href: "https://www.instagram.com/rcsen856",
