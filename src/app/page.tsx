@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/hero"
 import { Projects } from "@/components/sections/projects"
 import { Skills } from "@/components/sections/skills"
 import { SiteNav } from "@/components/site-nav"
+import { SocialRail } from "@/components/social-rail"
 
 export default function Home() {
     return (
@@ -22,6 +23,7 @@ export default function Home() {
                 <Contact />
             </main>
             <Footer />
+            <SocialRail />
         </>
     )
 }

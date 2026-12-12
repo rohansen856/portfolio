@@ -142,3 +142,10 @@ export const Pause = (p: P) => (
         <path d="M5 3.5h2.75v11H5zM10.25 3.5H13v11h-2.75z" fill="currentColor" />
     </svg>
 )
+
+export const Mail = (p: P) => (
+    <svg {...base(p)} stroke="currentColor" strokeWidth={1.4}>
+        <rect x="1.5" y="3" width="13" height="10" rx="2" />
+        <path d="m2 4.5 6 4.5 6-4.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+)
