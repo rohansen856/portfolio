@@ -22,7 +22,7 @@ export const profile = {
     currently: { role: "Software Engineer Intern", org: "Pokus" },
     email: "rohansen856@gmail.com",
     url: "https://rcsen.vercel.app",
-    resume: "https://drive.google.com/file/d/1KB7Pezniei4WFVbJ4EwBpKq0ROq60Wwh/view?usp=sharing",
+    resume: "https://drive.google.com/file/d/1EIDHa2FP6eWWMzhl4FY9iN_i0i6F8TfP/view?usp=sharing",
     portrait: "/portraits/profile-2026.png",
     voiceover: {
         serious: {
