@@ -21,6 +21,7 @@ function linkLabel(url: string) {
     if (url.includes("sih.gov")) return "Results"
     if (url.includes("instagram")) return "Post"
     if (url.includes("devfolio")) return "Event"
+    if (url.includes("github.com")) return "Pull requests"
     return "Certificate"
 }
 

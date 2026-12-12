@@ -100,6 +100,20 @@ export const openSource: Achievement[] = [
         ],
     },
     {
+        title: "CCExtractor Contributor",
+        org: "Taskwarrior Flutter · CCSync",
+        date: "2024 - 2026",
+        image: "/achievements/ccextractor.png",
+        url: "https://github.com/CCExtractor/taskwarrior-flutter/pulls?q=is%3Apr+author%3Arohansen856+is%3Amerged",
+        description:
+            "16 merged pull requests across CCExtractor's Taskwarrior Flutter app and CCSync, from Nov 2024 to Feb 2026.",
+        points: [
+            "Unit tests across routes, models, tour and utils",
+            "Permission request screen and loading states",
+            "UI fixes: sidebar, swipeable tabs, navigation",
+        ],
+    },
+    {
         title: "Summer of Bitcoin '25",
         org: "Braidpool",
         date: "2025",
@@ -129,6 +143,15 @@ export const openSource: Achievement[] = [
         description:
             "STRK Schedule - decentralised diabetes care on Starknet for public healthcare.",
         points: ["Voyager API contract verification", "NFT-based medical incident tracking"],
+    },
+    {
+        title: "Meshery Contributor",
+        org: "Meshery · Layer5 (CNCF)",
+        date: "2025",
+        image: "/achievements/meshery.png",
+        url: "https://github.com/meshery/meshery/pulls?q=is%3Apr+author%3Arohansen856",
+        description:
+            "Contributions to the Meshery and Layer5 open source community, part of the CNCF ecosystem.",
     },
     {
         title: "BSoC'24 - 1st Place",
