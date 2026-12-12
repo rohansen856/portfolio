@@ -169,7 +169,7 @@ export const leadership: Achievement[] = [
         title: "HackByte 4.0 - Organizer",
         org: "IIITDM Jabalpur",
         date: "Apr 2026",
-        image: "/achievements/bitbyte.png",
+        image: "/achievements/hackbyte.png",
         url: "https://hackbyte4.devfolio.co/",
         description:
             "Organizing team for HackByte 4.0, IIITDM Jabalpur's annual 36-hour MLH-member hackathon run by the programming club.",
