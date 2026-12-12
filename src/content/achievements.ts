@@ -66,6 +66,13 @@ export const hackathons: Achievement[] = [
         points: ["DApps with integrated zero-trust security", "Containerised CI/CD delivery"],
     },
     {
+        title: "Pathway Blogathon - Top 5",
+        org: "Steamlink",
+        date: "Dec 2024",
+        image: "/achievements/pathway.png",
+        description: "Top 5 in a nationwide technical blogathon on ML and data systems.",
+    },
+    {
         title: "Techkriti'24 - Dual Track Winner",
         org: "IIT Kanpur",
         date: "Mar 2024",
@@ -159,13 +166,6 @@ export const leadership: Achievement[] = [
         image: "/achievements/lfdt.png",
         description:
             "Regional outreach for the Linux Foundation's Decentralized Trust project - sessions on SSI and trust infrastructure.",
-    },
-    {
-        title: "Pathway Blogathon - Top 5",
-        org: "Steamlink",
-        date: "Dec 2024",
-        image: "/achievements/pathway.png",
-        description: "Top 5 in a nationwide technical blogathon on ML and data systems.",
     },
 ]
 
