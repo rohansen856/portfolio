@@ -42,4 +42,6 @@ export const brandColors: Record<string, string> = {
     gRPC: "#2DA6B0",
     LinkedIn: "#0A66C2",
     Email: "#EDEDEF",
+    Cassandra: "#1287B1",
+    ClickHouse: "#FFCC01",
 }
