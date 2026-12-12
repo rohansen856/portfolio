@@ -8,7 +8,8 @@ const RAIL = ["GitHub", "LinkedIn", "X", "Medium", "Instagram", "LeetCode"]
 
 /**
  * Fixed social rail on the right edge (desktop only), in the gutter outside the
- * 1344px content column. Muted marks pick up their brand colour on hover/focus.
+ * 1344px content column. Marks use their brand colour (like the skill chips);
+ * hover/focus tints the ring and lifts the button.
  */
 export function SocialRail() {
     const items = RAIL.map((n) => links.find((l) => l.name === n)).filter((l) => l !== undefined)
@@ -37,7 +38,7 @@ export function SocialRail() {
                             style={{
                                 ["--brand" as string]: brandColors[l.name] ?? "var(--color-text)",
                             }}
-                            className="grid size-8 place-items-center rounded-full border border-line bg-bg/80 text-muted backdrop-blur-sm transition-[color,border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--brand)_60%,transparent)] hover:text-(--brand) focus-visible:text-(--brand)"
+                            className="grid size-8 place-items-center rounded-full border border-line bg-bg/80 text-(--brand) backdrop-blur-sm transition-[border-color,transform] duration-150 ease-out hover:-translate-y-0.5 hover:border-[color-mix(in_oklab,var(--brand)_60%,transparent)] focus-visible:border-[color-mix(in_oklab,var(--brand)_60%,transparent)]"
                         >
                             {l.name === "Email" ? (
                                 <Mail size={15} />
