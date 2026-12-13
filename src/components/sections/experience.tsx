@@ -9,11 +9,8 @@ import { Chip } from "@/components/ui/chip"
 import { Section } from "@/components/ui/section"
 import { Chevron } from "@/components/icons/ui"
 
-const MOBILE_VISIBLE = 4
-
 export function Experience() {
     const [open, setOpen] = useState(0)
-    const [showAll, setShowAll] = useState(false)
 
     return (
         <Section
@@ -30,10 +27,7 @@ export function Experience() {
                         <li
                             key={e.org + e.start}
                             data-reveal
-                            className={cn(
-                                "border-t border-line py-[18px] md:flex md:gap-8 md:py-7",
-                                i >= MOBILE_VISIBLE && !showAll && "hidden md:flex"
-                            )}
+                            className="border-t border-line py-[18px] md:flex md:gap-8 md:py-7"
                         >
                             <p className="hidden w-[200px] shrink-0 pt-1.5 text-label text-muted md:block">
                                 {range}
@@ -114,15 +108,6 @@ export function Experience() {
                     )
                 })}
             </ol>
-            {!showAll && experience.length > MOBILE_VISIBLE ? (
-                <button
-                    type="button"
-                    onClick={() => setShowAll(true)}
-                    className="-mt-3 self-start text-label text-muted md:hidden"
-                >
-                    + {experience.length - MOBILE_VISIBLE} more roles
-                </button>
-            ) : null}
         </Section>
     )
 }
