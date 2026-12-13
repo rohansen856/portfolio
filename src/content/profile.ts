@@ -5,9 +5,9 @@ export const profile = {
     role: "Backend & Open Source Engineer",
     headline:
         "I build fast, reliable systems - from Rust cores and Go services to the infrastructure they run on.",
-    credentials: "Mentee at ESoC, LFX, Summer of Bitcoin and C4GT; 8× hackathon winner.",
+    credentials: "Worked at ESoC, LFX, Summer of Bitcoin and C4GT; 8× hackathon winner.",
     summary:
-        "Backend and open source engineer working across system architecture, distributed systems, blockchain, cloud and DevOps. Mentee at European Summer of Code, LFX, Summer of Bitcoin and C4GT. 8× hackathon winner.",
+        "Backend and open source engineer working across system architecture, distributed systems, blockchain, cloud and DevOps. Worked at European Summer of Code, LFX, Summer of Bitcoin and C4GT. 8× hackathon winner.",
     about: [
         "I'm a backend-leaning engineer who likes owning a system end to end: the schema, the service, the pipeline that ships it and the dashboards that tell me it's healthy.",
         "Most of my work lives in Rust, Go and TypeScript. Lately that's meant end-to-end encrypted device networking, serverless runtimes, RAG pipelines and open source ML tooling at OpenML.",
