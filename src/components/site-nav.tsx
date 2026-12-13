@@ -2,13 +2,25 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
-import { nav } from "@/content/links"
+import { links, nav } from "@/content/links"
 import { profile } from "@/content/profile"
 import { cn } from "@/lib/utils"
 import { ButtonLink } from "@/components/ui/button"
+import { BrandIcon } from "@/components/icons/brand"
+import { brandColors } from "@/components/icons/brand-colors"
 import { Menu } from "@/components/icons/ui"
 
 const ids = nav.map((n) => n.id)
+
+const menuSocials = [
+    ...links,
+    {
+        name: "Email",
+        handle: profile.email,
+        href: `mailto:${profile.email}`,
+        kind: "social" as const,
+    },
+]
 
 function useActiveSection() {
     const [active, setActive] = useState<string | null>(null)
@@ -142,11 +154,11 @@ export function SiteNav() {
                 inert={!open}
                 data-open={open}
                 className={cn(
-                    "group/menu fixed inset-0 z-[60] flex flex-col bg-bg px-5 pt-6 pb-8 transition-[opacity,visibility] duration-250 ease-out lg:hidden",
+                    "group/menu fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-bg px-5 pt-6 pb-8 transition-[opacity,visibility] duration-250 ease-out lg:hidden",
                     open ? "visible opacity-100" : "invisible opacity-0"
                 )}
             >
-                <div className="flex items-center justify-between pb-10">
+                <div className="flex items-center justify-between pb-6">
                     <span className="text-body-m">rohan sen</span>
                     <button
                         type="button"
@@ -168,7 +180,7 @@ export function SiteNav() {
                             <a
                                 href={`#${item.id}`}
                                 onClick={() => setOpen(false)}
-                                className="flex items-baseline gap-4 border-b border-line py-3.5"
+                                className="flex items-baseline gap-4 border-b border-line py-1.5"
                             >
                                 <span
                                     className={cn(
@@ -190,7 +202,41 @@ export function SiteNav() {
                         </li>
                     ))}
                 </ul>
-                <div className="mt-auto">
+                <ul
+                    aria-label="Social profiles"
+                    className="grid translate-y-2 grid-cols-3 gap-2.5 pt-5 opacity-0 transition-[opacity,transform] duration-250 ease-out group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100 motion-reduce:translate-y-0"
+                    style={{ transitionDelay: open ? `${nav.length * 40}ms` : "0ms" }}
+                >
+                    {menuSocials.map((l) => (
+                        <li key={l.name}>
+                            <a
+                                href={l.href}
+                                {...(l.name === "Email"
+                                    ? {}
+                                    : { target: "_blank", rel: "noopener noreferrer me" })}
+                                aria-label={
+                                    l.name === "Email"
+                                        ? `Email ${l.handle}`
+                                        : `${l.name} (${l.handle})`
+                                }
+                                style={{
+                                    ["--brand" as string]:
+                                        brandColors[l.name] ?? "var(--color-text)",
+                                }}
+                                className="flex h-16 flex-col items-center justify-center gap-[7px] rounded-xl border border-line bg-surface text-body-s text-text transition-[border-color] duration-150 ease-out active:border-[color-mix(in_oklab,var(--brand)_60%,transparent)]"
+                            >
+                                <span className="text-(--brand)">
+                                    <BrandIcon
+                                        name={l.name === "Email" ? "Gmail" : l.name}
+                                        size={20}
+                                    />
+                                </span>
+                                {l.name}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-auto pt-8">
                     <ButtonLink href={profile.resume}>View résumé</ButtonLink>
                 </div>
             </div>
