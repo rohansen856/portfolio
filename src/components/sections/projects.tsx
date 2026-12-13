@@ -9,7 +9,7 @@ export function Projects() {
     return (
         <Section
             id="projects"
-            index="03 / Projects"
+            index="04 / Projects"
             title="Selected work."
             aside="Six I'd walk you through first - then the full index, filterable by area."
             decoration={

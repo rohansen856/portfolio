@@ -61,7 +61,7 @@ export function Contact() {
             <Sun className="absolute -top-[70px] -right-[100px] size-[220px] md:-top-[150px] md:-right-[90px] md:size-[420px]" />
             <div className="relative mx-auto flex max-w-[1344px] flex-col gap-7 md:gap-14">
                 <p className="text-label text-accent" data-reveal>
-                    06 / Contact
+                    07 / Contact
                 </p>
                 <h2
                     id="contact-title"

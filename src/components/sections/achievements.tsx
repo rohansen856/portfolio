@@ -352,7 +352,7 @@ export function Achievements() {
     return (
         <Section
             id="achievements"
-            index="04 / Recognition"
+            index="05 / Recognition"
             title="Wins & credentials."
             aside="Hackathons, open source programmes and community roles."
         >

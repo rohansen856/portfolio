@@ -54,6 +54,7 @@ export const links: SocialLink[] = [
 export const nav = [
     { id: "about", label: "About" },
     { id: "experience", label: "Experience" },
+    { id: "apps", label: "Apps" },
     { id: "projects", label: "Projects" },
     { id: "achievements", label: "Achievements" },
     { id: "skills", label: "Skills" },

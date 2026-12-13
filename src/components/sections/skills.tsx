@@ -6,7 +6,7 @@ export function Skills() {
     return (
         <Section
             id="skills"
-            index="05 / Stack"
+            index="06 / Stack"
             title="Tools I reach for."
             aside="The short list - what I'd pick on day one of a new system."
         >
