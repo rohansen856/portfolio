@@ -20,21 +20,9 @@
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-    --animate-pulse-halo: pulse-halo 2s var(--ease-out) infinite;
     --animate-rise: rise 500ms var(--ease-out) both;
     --animate-enter: enter 250ms var(--ease-out) both;
     --animate-pop-in: pop-in 300ms var(--ease-out) both;
-
-    @keyframes pulse-halo {
-        0% {
-            transform: scale(1);
-            opacity: 0.45;
-        }
-        100% {
-            transform: scale(2.2);
-            opacity: 0;
-        }
-    }
 
     @keyframes enter {
         from {
@@ -248,8 +236,7 @@ html[data-js] [data-reveal][data-inview="true"] {
     [class*="animate-[dot-pop"],
     .animate-enter,
     .animate-pop-in,
-    .art-flow,
-    .animate-pulse-halo {
+    .art-flow {
         animation: none !important;
     }
 }

@@ -15,10 +15,6 @@ function NowBar({ compact = false }: { compact?: boolean }) {
     return (
         <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 border-t border-line bg-bg/72 px-6 py-4 backdrop-blur-[16px]">
             <div className="flex items-center gap-3">
-                <span className="relative grid size-3.5 place-items-center" aria-hidden>
-                    <span className="absolute inset-0 animate-pulse-halo rounded-full bg-ok" />
-                    <span className="size-1.5 rounded-full bg-ok" />
-                </span>
                 <span className="text-label text-ok">Now</span>
                 <span className="text-body-s text-text">
                     {profile.currently.role} at {profile.currently.org}
