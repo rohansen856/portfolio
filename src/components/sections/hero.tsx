@@ -102,7 +102,7 @@ export function Hero() {
                         <span className="text-accent">{profile.role}</span>
                         <span className="text-subtle">/</span>
                         <span className="text-muted">
-                            Kolkata<span className="hidden md:inline">, IN</span>
+                            <span className="hidden md:inline">Kolkata, </span>INDIA
                         </span>
                     </p>
                     <h1
