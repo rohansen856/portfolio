@@ -261,7 +261,6 @@ function Certifications() {
         setTouched(true)
         setPicked(v)
     }
-    const [all, setAll] = useState(false)
 
     useEffect(() => {
         if (open === null) return
@@ -297,8 +296,7 @@ function Certifications() {
                                 "group flex items-center gap-3.5 rounded-xl border bg-surface p-3.5 text-left transition-[border-color] duration-150 ease-out",
                                 isOpen && !isDefault && "border-accent",
                                 isOpen && isDefault && "border-line md:border-accent",
-                                !isOpen && "border-line hover:border-line-strong",
-                                i >= 3 && !all && "hidden md:flex"
+                                !isOpen && "border-line hover:border-line-strong"
                             )}
                         >
                             <span className="relative h-11 w-16 shrink-0 overflow-hidden rounded-md border border-line">
@@ -342,15 +340,6 @@ function Certifications() {
                     </div>
                 ) : null}
             </div>
-            {!all ? (
-                <button
-                    type="button"
-                    onClick={() => setAll(true)}
-                    className="self-start text-label text-muted md:hidden"
-                >
-                    + {certifications.length - 3} more · tap to expand
-                </button>
-            ) : null}
         </div>
     )
 }
