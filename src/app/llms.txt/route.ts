@@ -1,4 +1,5 @@
 import { certifications, hackathons, leadership, openSource } from "@/content/achievements"
+import { apps } from "@/content/apps"
 import { experience } from "@/content/experience"
 import { links } from "@/content/links"
 import { profile } from "@/content/profile"
@@ -28,6 +29,12 @@ export function GET() {
         ...experience.map(
             (e) =>
                 `- ${e.role}, ${e.org} (${formatRange(e.start, e.end).toLowerCase()}): ${e.points.join(" ")}`
+        ),
+        "",
+        "## Invite-only apps (Google Play)",
+        ...apps.map(
+            (a) =>
+                `- ${a.name} (${a.packageId}): ${a.summary} Request an invite at ${profile.email}.`
         ),
         "",
         "## Featured projects",
