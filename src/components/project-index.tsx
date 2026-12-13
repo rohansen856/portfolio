@@ -29,9 +29,7 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
     return (
         <div className="flex flex-col gap-5 pt-4 md:pt-12" data-reveal>
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <p className="hidden text-label text-muted md:block">
-                    Index · Latest {projects.length} projects
-                </p>
+                <p className="text-label text-muted">Index · Latest {projects.length} projects</p>
                 <div
                     role="toolbar"
                     aria-label="Filter projects"
